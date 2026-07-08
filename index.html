@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanctify | Marketing Insights</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #E7D8CE;
+            overflow-x: hidden;
+        }
+
+        .blog-section {
+            background: #E7D8CE;
+            padding: 60px 0 100px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all .8s ease;
+        }
+
+        /* --- LOGO ACCENT DESIGN --- */
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo img {
+            max-width: 280px;
+            height: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply; /* Helps blend white logo backgrounds nicely */
+            transition: .4s;
+        }
+
+        .logo img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- REFRESHED COOL HEADING DESIGN --- */
+        .heading {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .heading h1 {
+            font-size: 50px;
+            font-weight: 700;
+            color: #2E2E2E;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* High-end design underline styling */
+        .heading h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, #A83282, #2E2E2E); /* Blends logo purple with body tones */
+            border-radius: 2px;
+        }
+
+        .heading p {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #555;
+            letter-spacing: 1.2px;
+            font-weight: 400;
+        }
+
+        /* --- CAROUSEL STRUCTURE --- */
+        .slider {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 30px;
+            transition: transform .8s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .arrow {
+            width: 65px;
+            height: 65px;
+            border: none;
+            background: white;
+            font-size: 28px;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+            transition: .4s;
+            z-index: 5;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .arrow:hover {
+            background: #A83282; /* Logo purple signature twist */
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* --- CLEAN SLIDE CARD --- */
+        .card {
+            background: white;
+            width: 360px;
+            flex-shrink: 0;
+            padding: 24px;
+            border-radius: 12px; /* Smoother curve aesthetics */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .06);
+            transition: transform .6s ease, opacity .6s ease, box-shadow .4s ease;
+            opacity: .45;
+            transform: scale(.88);
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 25px 50px rgba(110, 86, 72, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .card h2 {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #2E2E2E;
+        }
+
+        .card p {
+            margin-top: 12px;
+            line-height: 1.7;
+            color: #666;
+            font-size: 15px;
+            padding-bottom: 10px; /* Provides clean bottom breathing room */
+        }
+
+        .dots {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            margin: 0 6px;
+            background: #C8AE98;
+            border-radius: 50%;
+            transition: .4s;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            width: 42px;
+            border-radius: 30px;
+            background: #A83282;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media(max-width: 992px) {
+            .slider {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .card {
+                width: 290px;
+            }
+
+            .heading h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .heading p {
+                font-size: 14px;
+                margin-top: 20px;
+            }
+            
+            .card {
+                width: 260px;
+            }
+
+            .logo img {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="blog-section">
+        
+        <div class="logo">
+            <img src="logo.jpeg" alt="Sanctify Logo">
+        </div>
+
+        <div class="heading">
+            <h1>Latest Insights</h1>
+            <p>Creative ideas, marketing strategies & branding inspiration.</p>
+        </div>
+
+        <div class="slider">
+            <button class="arrow prev">&#10094;</button>
+
+            <div class="slider-container">
+                <div class="slider-track">
+
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80" alt="Social Media">
+                        <h2>Social Media Marketing</h2>
+                        <p>Build a stronger online presence through engaging content, creative campaigns and audience-focused strategies.</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Web Dev">
+                        <h2>Website Development</h2>
+                        <p>Modern responsive websites designed to convert visitors into long-term customers and strengthen your brand.</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80" alt="Brand Identity">
+                        <h2>Brand Identity</h2>
+                        <p>Create memorable branding through professional design, creative storytelling and consistent visual identity.</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80" alt="SEO">
+                        <h2>SEO Optimization</h2>
+                        <p>Improve your Google rankings using modern SEO strategies that generate organic traffic consistently.</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://hypedigitally.com/wp-content/uploads/2025/07/PM-Marketing.jpg" alt="Performance Marketing">
+                        <h2>Performance Marketing</h2>
+                        <p>Generate quality leads and maximize ROI using data-driven advertising campaigns across multiple platforms.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="arrow next">&#10095;</button>
+        </div>
+
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <script>
+        const cards = document.querySelectorAll(".card");
+        const container = document.querySelector(".slider-container");
+        const track = document.querySelector(".slider-track");
+        const dots = document.querySelectorAll(".dot");
+        const nextBtn = document.querySelector(".next");
+        const prevBtn = document.querySelector(".prev");
+
+        let current = 0;
+        let autoPlay;
+
+        function showCard(index) {
+            cards.forEach(card => card.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+
+            cards[index].classList.add("active");
+            dots[index].classList.add("active");
+
+            const containerWidth = container.offsetWidth;
+            const cardWidth = cards[index].offsetWidth;
+            const cardOffsetLeft = cards[index].offsetLeft;
+            
+            const totalTranslate = cardOffsetLeft - (containerWidth / 2) + (cardWidth / 2);
+            
+            track.style.transform = `translateX(${-totalTranslate}px)`;
+        }
+
+        function nextSlide() {
+            current = (current + 1) % cards.length;
+            showCard(current);
+        }
+
+        function prevSlide() {
+            current = (current - 1 + cards.length) % cards.length;
+            showCard(current);
+        }
+
+        nextBtn.addEventListener("click", () => { nextSlide(); restartAuto(); });
+        prevBtn.addEventListener("click", () => { prevSlide(); restartAuto(); });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                current = index;
+                showCard(current);
+                restartAuto();
+            });
+        });
+
+        function startAuto() {
+            autoPlay = setInterval(nextSlide, 5000);
+        }
+
+        function restartAuto() {
+            clearInterval(autoPlay);
+            startAuto();
+        }
+
+        const slider = document.querySelector(".slider");
+        slider.addEventListener("mouseenter", () => clearInterval(autoPlay));
+        slider.addEventListener("mouseleave", startAuto);
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") { nextSlide(); restartAuto(); }
+            if (e.key === "ArrowLeft") { prevSlide(); restartAuto(); }
+        });
+
+        // Touch Swipe Elements
+        let startX = 0;
+        let endX = 0;
+        slider.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; });
+        slider.addEventListener("touchmove", (e) => { endX = e.touches[0].clientX; });
+        slider.addEventListener("touchend", () => {
+            if (startX - endX > 60) { nextSlide(); restartAuto(); }
+            if (endX - startX > 60) { prevSlide(); restartAuto(); }
+        });
+
+        // Card Interaction Controls
+        cards.forEach(card => {
+            card.addEventListener("mouseenter", () => {
+                if (card.classList.contains("active")) {
+                    card.style.transform = "scale(1.03)";
+                }
+            });
+            card.addEventListener("mouseleave", () => {
+                if (card.classList.contains("active")) {
+                    card.style.transform = "scale(1)";
+                }
+            });
+        });
+
+        // Initialize Layout
+        showCard(current);
+        startAuto();
+
+        window.addEventListener("load", () => {
+            const section = document.querySelector(".blog-section");
+            section.style.opacity = "1";
+            section.style.transform = "translateY(0)";
+            showCard(current);
+        });
+        
+        window.addEventListener("resize", () => showCard(current));
+    </script>
+</body>
+</html>
